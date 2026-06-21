@@ -1,0 +1,41 @@
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>セルフホスト質問箱</title>
+</head>
+
+<body>
+  <h1>
+    質問箱
+  </h1>
+  <h3>
+    質問
+  </h3>
+  <div>
+    {{ question }}
+  </div>
+  <h3>
+    回答
+  </h3>
+  <div>
+    {{ answer }}
+  </div>
+  <h2>
+    今までに答えた質問
+  </h2>
+  <div id="old_questions">
+    {% for q in old_questions%}
+    <div>
+      <a href="/view?id={{ loop.index0 }}">
+        {{ q }}
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+  <a href="../">ホームに戻る</a>
+</body>
+
+</html>

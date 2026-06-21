@@ -1,0 +1,42 @@
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>セルフホスト質問箱</title>
+</head>
+
+<body>
+    <h1>
+        質問箱
+    </h1>
+    {% if current_user.is_anonymous%}
+    <div>うああああ</div>
+    {% else %}
+    <div>ああああ</div>
+    {% endif %}
+    <form action="/send" method="post">
+        <div>
+            <textarea name="question"></textarea>
+        </div>
+        <div>
+            <input type="submit" />
+        </div>
+    </form>
+    <h2>
+        今までに答えた質問
+    </h2>
+    <div id="old_questions">
+        {% for q in old_questions%}
+        <div>
+            <a href="/view?id={{ loop.index0 }}">
+                {{ q }}
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+
+</html>
